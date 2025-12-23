@@ -1,48 +1,166 @@
-This is a base node js project template, which anyone can use as it has been prepared, by keeping some of the most important code principles and project management recommendations. Feel free to change anything. 
+# Node.js Base Project Template
 
+This repository provides a base Node.js project template designed with clean architecture principles, scalability, and maintainability in mind.
+It follows industry-recommended project management and coding best practices.
 
-`src` -> Inside the src folder all the actual source code regarding the project will reside, this will not include any kind of tests. (You might want to make separate tests folder)
+Feel free to modify or extend this template according to your project requirements.
 
-Lets take a look inside the `src` folder
+---
 
- - `config` -> In this folder anything and everything regarding any configurations or setup of a library or module will be done. For example: setting up `dotenv` so that we can use the environment variables anywhere in a cleaner fashion, this is done in the `server-config.js`. One more example can be to setup you logging library that can help you to prepare meaningful logs, so configuration for this library should also be done here. 
+## Project Structure
 
- - `routes` -> In the routes folder, we register a route and the corresponding middleware and controllers to it. 
+```
+.
+├── src
+│   ├── config
+│   ├── routes
+│   ├── middlewares
+│   ├── controllers
+│   ├── services
+│   ├── repositories
+│   ├── utils
+│   └── index.js
+├── .env
+├── package.json
+└── README.md
+```
 
- - `middlewares` -> they are just going to intercept the incoming requests where we can write our validators, authenticators etc. 
+> Note:
+The `src` directory contains only the application source code.
+Tests should be placed in a separate `tests` directory outside `src`.
 
- - `controllers` -> they are kind of the last middlewares as post them you call you business layer to execute the budiness logic. In controllers we just receive the incoming requests and data and then pass it to the business layer, and once business layer returns an output, we structure the API response in controllers and send the output. 
+---
 
- - `repositories` -> this folder contains all the logic using which we interact the DB by writing queries, all the raw queries or ORM queries will go here.
+## Folder Overview
 
- - `services` -> contains the buiness logic and interacts with repositories for data from the database
+### src/
+Contains the complete application source code.
 
- - `utils` -> contains helper methods, error classes etc.
+### src/config/
+Handles all configuration and initialization logic such as:
+- Environment variables setup using `dotenv`
+- Logger configuration
+- Database setup
+- Third-party library initialization
 
-### Setup the project
+Example files:
+- server-config.js
+- logger-config.js
+- db-config.js
 
- - Download this template from github and open it in your favourite text editor. 
- - Go inside the folder path and execute the following command:
-  ```
-  npm install
-  ```
- - In the root directory create a `.env` file and add the following env variables
-    ```
-        PORT=<port number of your choice>
-    ```
-    ex: 
-    ```
-        PORT=3000
-    ```
- - go inside the `src` folder and execute the following command:
-    ```
-      npx sequelize init
-    ```
- - By executing the above command you will get migrations and seeders folder along with a config.json inside the config folder. 
- - If you're setting up your development environment, then write the username of your db, password of your db and in dialect mention whatever db you are using for ex: mysql, mariadb etc
- - If you're setting up test or prod environment, make sure you also replace the host with the hosted db url.
+### src/routes/
+Responsible for defining and registering API routes along with their middlewares and controllers.
 
- - To run the server execute
- ```
- npm run dev
- ```
+### src/middlewares/
+Contains middleware functions that intercept incoming requests, such as:
+- Authentication and authorization
+- Request validation
+- Rate limiting
+- Request logging
+
+### src/controllers/
+Controllers act as the last middleware layer. They:
+- Receive incoming request data
+- Call service layer methods
+- Structure and send API responses
+- Do not contain business logic
+
+### src/services/
+Contains the core business logic of the application.
+Services interact with repositories to fetch or persist data.
+
+### src/repositories/
+Handles all database operations, including:
+- Raw SQL queries
+- ORM (Sequelize) queries
+- Direct database interactions
+
+### src/utils/
+Contains reusable utilities such as:
+- Custom error classes
+- Helper functions
+- Constants
+- Formatters
+
+---
+
+## Project Setup
+
+### Step 1: Clone the Repository
+
+```bash
+git clone <repository-url>
+cd <project-folder>
+```
+
+### Step 2: Install Dependencies
+
+```bash
+npm install
+```
+
+### Step 3: Environment Configuration
+
+Create a `.env` file in the root directory and add:
+
+```env
+PORT=3000
+```
+
+Change the port number if required.
+
+### Step 4: Initialize Sequelize
+
+Navigate to the `src` directory and run:
+
+```bash
+npx sequelize init
+```
+
+This command will generate:
+- migrations/
+- seeders/
+- config/config.json
+
+### Step 5: Database Configuration
+
+Update `config/config.json` according to your environment.
+
+For development:
+- Set database username
+- Set database password
+- Set database name
+- Set dialect (mysql, postgres, mariadb, etc.)
+
+For test or production:
+- Replace host with the hosted database URL
+- Use environment variables for credentials
+
+---
+
+## Running the Application
+
+To start the development server, run:
+
+```bash
+npm run dev
+```
+
+The server will start on the port specified in the `.env` file.
+
+---
+
+## Design Principles
+
+- Clean separation of concerns
+- Scalable and maintainable structure
+- Thin controllers
+- Business logic isolated in services
+- Database logic isolated in repositories
+- Easy testing and extensibility
+
+---
+
+## License
+
+This project is open-source and available under the MIT License.
